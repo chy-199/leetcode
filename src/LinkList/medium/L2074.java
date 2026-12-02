@@ -17,15 +17,25 @@ public class L2074 {
                 cur=cur.next;
                 count++;
             }
+            if (cur == null) {                 // ← 补：最后一组不满 group 个
+                int len = 0;
+                for (ListNode t = temp; t != null; t = t.next) len++;
+                if (len % 2 == 0) pre.next = reverseLinkList(temp);
+                break;
+            }
             if(cur==null)break;
             if(group%2==0){
                 ListNode next=cur.next;
                 cur.next=null;
                 pre.next=reverseLinkList(temp);
                 temp.next=next;
+                pre = temp;
+                cur = next;
             }
-            pre=cur;
-            cur=cur.next;
+            else {
+                pre=cur;
+                cur=cur.next;
+            }
             group++;
             start=count;
         }
