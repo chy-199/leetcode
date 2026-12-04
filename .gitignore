@@ -30,3 +30,6 @@ bin/
 .DS_Store
 .idea/
 *.iml
+*.exe
+.cph/
+
