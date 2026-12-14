@@ -13,7 +13,7 @@ class Solution {
 public:
     bool hasPathSum(TreeNode* root, int targetSum) {
         if(root==nullptr)return false;
-        targetSum=targetSum=root->val;
+        targetSum=targetSum-root->val;
         if(root->left==nullptr&&root->right==nullptr){
             return targetSum==0;
         }
